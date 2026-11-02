@@ -13,12 +13,12 @@ CFS_RADIO_TEST_LOOP_COUNT = 1
 # CCSDS File Delivery Protocol (CF) Radio
 #
 def get_cf_hk_radio()
-    cmd("CFS_RADIO CF_SEND_HK")
-    wait_check_packet("CFS_RADIO", "CF_HKPACKET", 1, CFS_RADIO_RESPONSE_TIMEOUT)
+    cmd("CFS_RADIO_1 CF_SEND_HK")
+    wait_check_packet("CFS_RADIO_1", "CF_HKPACKET", 1, CFS_RADIO_RESPONSE_TIMEOUT)
 end
 
 def cf_cmd_radio(*command)
-    count = tlm("CFS_RADIO CF_HKPACKET CMDCOUNTER") + 1
+    count = tlm("CFS_RADIO_1 CF_HKPACKET CMDCOUNTER") + 1
 
     if (count == 256)
         count = 0
@@ -27,34 +27,34 @@ def cf_cmd_radio(*command)
     cmd *command
     sleep(CFS_RADIO_CMD_SLEEP)
     get_cf_hk_radio()
-    current = tlm("CFS_RADIO CF_HKPACKET CMDCOUNTER")
+    current = tlm("CFS_RADIO_1 CF_HKPACKET CMDCOUNTER")
     if (current != count)
         # Try again
         cmd *command
         sleep(CFS_RADIO_CMD_SLEEP)
         get_cf_hk_radio()
-        current = tlm("CFS_RADIO CF_HKPACKET CMDCOUNTER")
+        current = tlm("CFS_RADIO_1 CF_HKPACKET CMDCOUNTER")
         if (current != count)
             # Third times the charm
             cmd *command
             sleep(CFS_RADIO_CMD_SLEEP)
             get_cf_hk_radio()
-            current = tlm("CFS_RADIO CF_HKPACKET CMDCOUNTER")
+            current = tlm("CFS_RADIO_1 CF_HKPACKET CMDCOUNTER")
         end
     end
-    check("CFS_RADIO CF_HKPACKET CMDCOUNTER >= #{count}")
+    check("CFS_RADIO_1 CF_HKPACKET CMDCOUNTER >= #{count}")
 end
 
 #
 # Data Storage (DS) Radio
 #
 def get_ds_hk_radio()
-    cmd("CFS_RADIO DS_SEND_HK")
-    wait_check_packet("CFS_RADIO", "DS_HKPACKET", 1, CFS_RADIO_RESPONSE_TIMEOUT)
+    cmd("CFS_RADIO_1 DS_SEND_HK")
+    wait_check_packet("CFS_RADIO_1", "DS_HKPACKET", 1, CFS_RADIO_RESPONSE_TIMEOUT)
 end
 
 def ds_cmd_radio(*command)
-    count = tlm("CFS_RADIO DS_HKPACKET CMDACCEPTEDCOUNTER") + 1
+    count = tlm("CFS_RADIO_1 DS_HKPACKET CMDACCEPTEDCOUNTER") + 1
 
     if (count == 256)
         count = 0
@@ -63,34 +63,34 @@ def ds_cmd_radio(*command)
     cmd *command
     sleep(CFS_RADIO_CMD_SLEEP)
     get_ds_hk_radio()
-    current = tlm("CFS_RADIO DS_HKPACKET CMDACCEPTEDCOUNTER")
+    current = tlm("CFS_RADIO_1 DS_HKPACKET CMDACCEPTEDCOUNTER")
     if (current != count)
         # Try again
         cmd *command
         sleep(CFS_RADIO_CMD_SLEEP)
         get_ds_hk_radio()
-        current = tlm("CFS_RADIO DS_HKPACKET CMDACCEPTEDCOUNTER")
+        current = tlm("CFS_RADIO_1 DS_HKPACKET CMDACCEPTEDCOUNTER")
         if (current != count)
             # Third times the charm
             cmd *command
             sleep(CFS_RADIO_CMD_SLEEP)
             get_ds_hk_radio()
-            current = tlm("CFS_RADIO DS_HKPACKET CMDACCEPTEDCOUNTER")
+            current = tlm("CFS_RADIO_1 DS_HKPACKET CMDACCEPTEDCOUNTER")
         end
     end
-    check("CFS_RADIO DS_HKPACKET CMDACCEPTEDCOUNTER >= #{count}")
+    check("CFS_RADIO_1 DS_HKPACKET CMDACCEPTEDCOUNTER >= #{count}")
 end
 
 #
 # File Manager (FM) Radio
 #
 def get_fm_hk_radio()
-    cmd("CFS_RADIO FM_SEND_HK")
-    wait_check_packet("CFS_RADIO", "FM_HOUSEKEEPINGPKT", 1, CFS_RADIO_RESPONSE_TIMEOUT)
+    cmd("CFS_RADIO_1 FM_SEND_HK")
+    wait_check_packet("CFS_RADIO_1", "FM_HOUSEKEEPINGPKT", 1, CFS_RADIO_RESPONSE_TIMEOUT)
 end
 
 def fm_cmd_radio(*command)
-    count = tlm("CFS_RADIO FM_HOUSEKEEPINGPKT COMMANDCOUNTER") + 1
+    count = tlm("CFS_RADIO_1 FM_HOUSEKEEPINGPKT COMMANDCOUNTER") + 1
 
     if (count == 256)
         count = 0
@@ -99,39 +99,39 @@ def fm_cmd_radio(*command)
     cmd *command
     sleep(CFS_RADIO_CMD_SLEEP)
     get_fm_hk_radio()
-    current = tlm("CFS_RADIO FM_HOUSEKEEPINGPKT COMMANDCOUNTER")
+    current = tlm("CFS_RADIO_1 FM_HOUSEKEEPINGPKT COMMANDCOUNTER")
     if (current != count)
         # Try again
         cmd *command
         sleep(CFS_RADIO_CMD_SLEEP)
         get_fm_hk_radio()
-        current = tlm("CFS_RADIO FM_HOUSEKEEPINGPKT COMMANDCOUNTER")
+        current = tlm("CFS_RADIO_1 FM_HOUSEKEEPINGPKT COMMANDCOUNTER")
         if (current != count)
             # Third times the charm
             cmd *command
             sleep(CFS_RADIO_CMD_SLEEP)
             get_fm_hk_radio()
-            current = tlm("CFS_RADIO FM_HOUSEKEEPINGPKT COMMANDCOUNTER")
+            current = tlm("CFS_RADIO_1 FM_HOUSEKEEPINGPKT COMMANDCOUNTER")
         end
     end
     check("CFS FM_HOUSEKEEPINGPKT COMMANDCOUNTER >= #{count}")
 end
 
 def get_fm_files_radio(directory, offset)
-    cmd("CFS_RADIO FM_GET_DIR_PKT with DIRECTORY '#{directory}', DIRLISTOFFSET #{offset}, GETSIZETIMEMODE 0xFFFFFFFF")
-    wait_check_packet("CFS_RADIO", "FM_DIRLISTPKT", 1, CFS_RADIO_RESPONSE_TIMEOUT)
+    cmd("CFS_RADIO_1 FM_GET_DIR_PKT with DIRECTORY '#{directory}', DIRLISTOFFSET #{offset}, GETSIZETIMEMODE 0xFFFFFFFF")
+    wait_check_packet("CFS_RADIO_1", "FM_DIRLISTPKT", 1, CFS_RADIO_RESPONSE_TIMEOUT)
 end
 
 #
 # Limit Checker (LC) Radio
 #
 def get_lc_hk_radio()
-    cmd("CFS_RADIO LC_SEND_HK")
-    wait_check_packet("CFS_RADIO", "LC_HKPACKET", 1, CFS_RESPONSE_TIMEOUT)
+    cmd("CFS_RADIO_1 LC_SEND_HK")
+    wait_check_packet("CFS_RADIO_1", "LC_HKPACKET", 1, CFS_RESPONSE_TIMEOUT)
 end
 
 def lc_cmd_radio(*command)
-    count = tlm("CFS_RADIO LC_HKPACKET CMDCOUNT") + 1
+    count = tlm("CFS_RADIO_1 LC_HKPACKET CMDCOUNT") + 1
 
     if (count == 256)
         count = 0
@@ -140,34 +140,34 @@ def lc_cmd_radio(*command)
     cmd *command
     sleep(CFS_RADIO_CMD_SLEEP)
     get_lc_hk_radio()
-    current = tlm("CFS_RADIO LC_HKPACKET CMDCOUNT")
+    current = tlm("CFS_RADIO_1 LC_HKPACKET CMDCOUNT")
     if (current != count)
         # Try again
         cmd *command
         sleep(CFS_RADIO_CMD_SLEEP)
         get_lc_hk_radio()
-        current = tlm("CFS_RADIO LC_HKPACKET CMDCOUNT")
+        current = tlm("CFS_RADIO_1 LC_HKPACKET CMDCOUNT")
         if (current != count)
             # Third times the charm
             cmd *command
             sleep(CFS_RADIO_CMD_SLEEP)
             get_lc_hk_radio()
-            current = tlm("CFS_RADIO LC_HKPACKET CMDCOUNT")
+            current = tlm("CFS_RADIO_1 LC_HKPACKET CMDCOUNT")
         end
     end
-    check("CFS_RADIO LC_HKPACKET CMDCOUNT >= #{count}")
+    check("CFS_RADIO_1 LC_HKPACKET CMDCOUNT >= #{count}")
 end
 
 #
 # Stored Commands (SC) Radio
 #
 def get_sc_hk_radio()
-    cmd("CFS_RADIO SC_SEND_HK")
-    wait_check_packet("CFS_RADIO", "SC_HKTLM", 1, CFS_RADIO_RESPONSE_TIMEOUT)
+    cmd("CFS_RADIO_1 SC_SEND_HK")
+    wait_check_packet("CFS_RADIO_1", "SC_HKTLM", 1, CFS_RADIO_RESPONSE_TIMEOUT)
 end
 
 def sc_cmd_radio(*command)
-    count = tlm("CFS_RADIO SC_HKTLM CMDCTR") + 1
+    count = tlm("CFS_RADIO_1 SC_HKTLM CMDCTR") + 1
 
     if (count == 256)
         count = 0
@@ -176,22 +176,22 @@ def sc_cmd_radio(*command)
     cmd *command
     sleep(CFS_RADIO_CMD_SLEEP)
     get_sc_hk_radio()
-    current = tlm("CFS_RADIO SC_HKTLM CMDCTR")
+    current = tlm("CFS_RADIO_1 SC_HKTLM CMDCTR")
     if (current != count)
         # Try again
         cmd *command
         sleep(CFS_RADIO_CMD_SLEEP)
         get_sc_hk_radio()
-        current = tlm("CFS_RADIO SC_HKTLM CMDCTR")
+        current = tlm("CFS_RADIO_1 SC_HKTLM CMDCTR")
         if (current != count)
             # Third times the charm
             cmd *command
             sleep(CFS_RADIO_CMD_SLEEP)
             get_sc_hk_radio()
-            current = tlm("CFS_RADIO SC_HKTLM CMDCTR")
+            current = tlm("CFS_RADIO_1 SC_HKTLM CMDCTR")
         end
     end
-    check("CFS_RADIO SC_HKTLM CMDCTR >= #{count}")
+    check("CFS_RADIO_1 SC_HKTLM CMDCTR >= #{count}")
 end
 
 #
@@ -204,7 +204,7 @@ def set_met_radio()
     set_met_success = false
 
     # Request current spacecraft time
-    cmd("CFS_RADIO CFE_TIME_SEND_HK")
+    cmd("CFS_RADIO_1 CFE_TIME_SEND_HK")
 
     # Obtain current unix timestamp from ruby
     current_time = Time.now.to_i
@@ -215,7 +215,7 @@ def set_met_radio()
     cfs_subseconds = 0
 
     # Send the command to cFS
-    cmd("CFS_RADIO CFE_TIME_SET_MET with SECONDS #{cfs_seconds}, MICROSECONDS #{cfs_subseconds}")
+    cmd("CFS_RADIO_1 CFE_TIME_SET_MET with SECONDS #{cfs_seconds}, MICROSECONDS #{cfs_subseconds}")
 end
 
 # Jam spacecraft mission elapsed time with the current time on the ground
@@ -229,8 +229,8 @@ def set_met_from_ground()
     set_met_success = false
 
     # Obtain starting command counters
-    wait_check_packet("CFS_RADIO", "CFE_TIME_HKPACKET", 1, set_met_timeout)
-    time_cmd_counter = tlm("CFS_RADIO CFE_TIME_HKPACKET CMDCOUNTER")
+    wait_check_packet("CFS_RADIO_1", "CFE_TIME_HKPACKET", 1, set_met_timeout)
+    time_cmd_counter = tlm("CFS_RADIO_1 CFE_TIME_HKPACKET CMDCOUNTER")
     wait_check_packet("LEO_BUS_RADIO", "LEO_BUS_HK_TLM_T", 1, set_met_timeout)
     leo_bus_cmd_counter = tlm("LEO_BUS_RADIO LEO_BUS_HK_TLM_T COMMANDCOUNT")
 
@@ -244,9 +244,9 @@ def set_met_from_ground()
         cfs_subseconds = 0
 
         # Send the command to cFS
-        cmd("CFS_RADIO CFE_TIME_SET_MET with SECONDS #{cfs_seconds}, MICROSECONDS #{cfs_subseconds}")
-        wait_check_packet("CFS_RADIO", "CFE_TIME_HKPACKET", 1, set_met_timeout)
-        new_time_cmd_counter = tlm("CFS_RADIO CFE_TIME_HKPACKET CMDCOUNTER")
+        cmd("CFS_RADIO_1 CFE_TIME_SET_MET with SECONDS #{cfs_seconds}, MICROSECONDS #{cfs_subseconds}")
+        wait_check_packet("CFS_RADIO_1", "CFE_TIME_HKPACKET", 1, set_met_timeout)
+        new_time_cmd_counter = tlm("CFS_RADIO_1 CFE_TIME_HKPACKET CMDCOUNTER")
         if new_time_cmd_counter > time_cmd_counter
             set_met_success = true
         end

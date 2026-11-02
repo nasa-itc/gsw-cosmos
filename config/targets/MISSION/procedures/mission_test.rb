@@ -25,7 +25,7 @@ class COM < Cosmos::Test
     end
 
     def teardown
-        cmd("CFS_RADIO TO_PAUSE_OUTPUT")
+        cmd("CFS_RADIO_1 TO_PAUSE_OUTPUT")
     end
 end
 
@@ -41,7 +41,7 @@ class LPT < Cosmos::Test
         # Confirm radio operational
         enable_TO_and_verify()
         # Uplink
-        cmd("CFS_RADIO FM_DELETE with FILENAME '/data/tmp1_c1.so'")
+        cmd("CFS_RADIO_1 FM_DELETE with FILENAME '/data/tmp1_c1.so'")
         initial_success_count = tlm("CFDP CFDP_ENGINE_HK ENG_TOTALSUCCESSTRANS")
         wait_check("CFDP CFDP_ENGINE_HK ENG_INPROGRESSTRANS == 0", 10)
         cmd("CFDP SEND_FILE with CLASS 1, DEST_ID '24', SRCFILENAME '/tmp/nos3/uplink/tmp1.so', DSTFILENAME '/data/tmp1_c1.so'")
@@ -52,7 +52,7 @@ class LPT < Cosmos::Test
         # Downlink
         wait_check("CFDP CFDP_ENGINE_HK ENG_INPROGRESSTRANS == 0", 10)
         initial_success_count = tlm("CFDP CFDP_ENGINE_HK ENG_TOTALSUCCESSTRANS")
-        cmd("CFS_RADIO CF_TX_FILE with CLASS 'CLASS 1 - NO FEEDBACK', KEEP 'KEEP', CHAN_NUM 'CHAN 0', PRIORITY 1, DEST_ID 0x18, SRCFILENAME '/data/tmp1_c1.so', DSTFILENAME '/tmp/nos3/data/tmp1_c1.so'")
+        cmd("CFS_RADIO_1 CF_TX_FILE with CLASS 'CLASS 1 - NO FEEDBACK', KEEP 'KEEP', CHAN_NUM 'CHAN 0', PRIORITY 1, DEST_ID 0x18, SRCFILENAME '/data/tmp1_c1.so', DSTFILENAME '/tmp/nos3/data/tmp1_c1.so'")
         wait_check("CFDP CFDP_ENGINE_HK ENG_INPROGRESSTRANS == 1", 10)
         wait_check("CFDP CFDP_ENGINE_HK ENG_INPROGRESSTRANS == 0", 180)
         wait_check("CFDP CFDP_ENGINE_HK ENG_TOTALSUCCESSTRANS > #{initial_success_count}", 20)
@@ -62,7 +62,7 @@ class LPT < Cosmos::Test
         # Confirm radio operational
         enable_TO_and_verify()
         # Uplink
-        cmd("CFS_RADIO FM_DELETE with FILENAME '/data/tmp1_c2.so'")
+        cmd("CFS_RADIO_1 FM_DELETE with FILENAME '/data/tmp1_c2.so'")
         initial_success_count = tlm("CFDP CFDP_ENGINE_HK ENG_TOTALSUCCESSTRANS")
         wait_check("CFDP CFDP_ENGINE_HK ENG_INPROGRESSTRANS == 0", 10)
         cmd("CFDP SEND_FILE with CLASS 2, DEST_ID '24', SRCFILENAME '/tmp/nos3/uplink/tmp1.so', DSTFILENAME '/data/tmp1_c2.so'")
@@ -73,7 +73,7 @@ class LPT < Cosmos::Test
         # Downlink
         wait_check("CFDP CFDP_ENGINE_HK ENG_INPROGRESSTRANS == 0", 10)
         initial_success_count = tlm("CFDP CFDP_ENGINE_HK ENG_TOTALSUCCESSTRANS")
-        cmd("CFS_RADIO CF_TX_FILE with CLASS 'CLASS 2 - WITH FEEDBACK', KEEP 'KEEP', CHAN_NUM 'CHAN 0', PRIORITY 1, DEST_ID 0x18, SRCFILENAME '/data/tmp1_c2.so', DSTFILENAME '/tmp/nos3/data/tmp1_c2.so'")
+        cmd("CFS_RADIO_1 CF_TX_FILE with CLASS 'CLASS 2 - WITH FEEDBACK', KEEP 'KEEP', CHAN_NUM 'CHAN 0', PRIORITY 1, DEST_ID 0x18, SRCFILENAME '/data/tmp1_c2.so', DSTFILENAME '/tmp/nos3/data/tmp1_c2.so'")
         wait_check("CFDP CFDP_ENGINE_HK ENG_INPROGRESSTRANS == 1", 10)
         wait_check("CFDP CFDP_ENGINE_HK ENG_INPROGRESSTRANS == 0", 180)
         wait_check("CFDP CFDP_ENGINE_HK ENG_TOTALSUCCESSTRANS > #{initial_success_count}", 20)
@@ -83,7 +83,7 @@ class LPT < Cosmos::Test
         # Confirm radio operational
         enable_TO_and_verify()
         # Uplink
-        cmd("CFS_RADIO FM_DELETE with FILENAME '/data/tmp0_c1.so'")
+        cmd("CFS_RADIO_1 FM_DELETE with FILENAME '/data/tmp0_c1.so'")
         initial_success_count = tlm("CFDP CFDP_ENGINE_HK ENG_TOTALSUCCESSTRANS")
         wait_check("CFDP CFDP_ENGINE_HK ENG_INPROGRESSTRANS == 0", 10)
         cmd("CFDP SEND_FILE with CLASS 1, DEST_ID '24', SRCFILENAME '/tmp/nos3/uplink/tmp0.so', DSTFILENAME '/data/tmp0_c1.so'")
@@ -94,7 +94,7 @@ class LPT < Cosmos::Test
         # Downlink
         wait_check("CFDP CFDP_ENGINE_HK ENG_INPROGRESSTRANS == 0", 10)
         initial_success_count = tlm("CFDP CFDP_ENGINE_HK ENG_TOTALSUCCESSTRANS")
-        cmd("CFS_RADIO CF_TX_FILE with CLASS 'CLASS 1 - NO FEEDBACK', KEEP 'KEEP', CHAN_NUM 'CHAN 0', PRIORITY 1, DEST_ID 0x18, SRCFILENAME '/data/tmp0_c1.so', DSTFILENAME '/tmp/nos3/data/tmp0_c1.so'")
+        cmd("CFS_RADIO_1 CF_TX_FILE with CLASS 'CLASS 1 - NO FEEDBACK', KEEP 'KEEP', CHAN_NUM 'CHAN 0', PRIORITY 1, DEST_ID 0x18, SRCFILENAME '/data/tmp0_c1.so', DSTFILENAME '/tmp/nos3/data/tmp0_c1.so'")
         wait_check("CFDP CFDP_ENGINE_HK ENG_INPROGRESSTRANS == 1", 10)
         wait_check("CFDP CFDP_ENGINE_HK ENG_INPROGRESSTRANS == 0", 20)
         wait_check("CFDP CFDP_ENGINE_HK ENG_TOTALSUCCESSTRANS > #{initial_success_count}", 20)
@@ -104,7 +104,7 @@ class LPT < Cosmos::Test
         # Confirm radio operational
         enable_TO_and_verify()
         # Uplink
-        cmd("CFS_RADIO FM_DELETE with FILENAME '/data/tmp0_c2.so'")
+        cmd("CFS_RADIO_1 FM_DELETE with FILENAME '/data/tmp0_c2.so'")
         initial_success_count = tlm("CFDP CFDP_ENGINE_HK ENG_TOTALSUCCESSTRANS")
         wait_check("CFDP CFDP_ENGINE_HK ENG_INPROGRESSTRANS == 0", 10)
         cmd("CFDP SEND_FILE with CLASS 2, DEST_ID '24', SRCFILENAME '/tmp/nos3/uplink/tmp0.so', DSTFILENAME '/data/tmp0_c2.so'")
@@ -115,14 +115,14 @@ class LPT < Cosmos::Test
         # Downlink
         wait_check("CFDP CFDP_ENGINE_HK ENG_INPROGRESSTRANS == 0", 10)
         initial_success_count = tlm("CFDP CFDP_ENGINE_HK ENG_TOTALSUCCESSTRANS")
-        cmd("CFS_RADIO CF_TX_FILE with CLASS 'CLASS 2 - WITH FEEDBACK', KEEP 'KEEP', CHAN_NUM 'CHAN 0', PRIORITY 1, DEST_ID 0x18, SRCFILENAME '/data/tmp0_c2.so', DSTFILENAME '/tmp/nos3/data/tmp0_c2.so'")
+        cmd("CFS_RADIO_1 CF_TX_FILE with CLASS 'CLASS 2 - WITH FEEDBACK', KEEP 'KEEP', CHAN_NUM 'CHAN 0', PRIORITY 1, DEST_ID 0x18, SRCFILENAME '/data/tmp0_c2.so', DSTFILENAME '/tmp/nos3/data/tmp0_c2.so'")
         wait_check("CFDP CFDP_ENGINE_HK ENG_INPROGRESSTRANS == 1", 10)
         wait_check("CFDP CFDP_ENGINE_HK ENG_INPROGRESSTRANS == 0", 20)
         wait_check("CFDP CFDP_ENGINE_HK ENG_TOTALSUCCESSTRANS > #{initial_success_count}", 20)
     end
 
     def teardown
-        cmd("CFS_RADIO TO_PAUSE_OUTPUT")
+        cmd("CFS_RADIO_1 TO_PAUSE_OUTPUT")
     end
 end
 
@@ -137,16 +137,16 @@ class CRYPTO < Cosmos::Test
     def test_sc_hktlm
         # Confirm radio operational
         enable_TO_and_verify()
-        cmd("CFS_RADIO SC_RESET_COUNTERS")
-        wait_check("CFS_RADIO SC_HKTLM CMDCTR == 0", 10)
+        cmd("CFS_RADIO_1 SC_RESET_COUNTERS")
+        wait_check("CFS_RADIO_1 SC_HKTLM CMDCTR == 0", 10)
         100.times do |n|
-            cmd("CFS_RADIO SC_NOOP")
+            cmd("CFS_RADIO_1 SC_NOOP")
         end
-        wait_check("CFS_RADIO SC_HKTLM CMDCTR >= 100", 10)
+        wait_check("CFS_RADIO_1 SC_HKTLM CMDCTR >= 100", 10)
     end
 
     def teardown
-        cmd("CFS_RADIO TO_PAUSE_OUTPUT")
+        cmd("CFS_RADIO_1 TO_PAUSE_OUTPUT")
     end
 end
 
@@ -165,6 +165,6 @@ class Mission_Test < Cosmos::TestSuite
     
     def teardown
         cmd("CFS LC_SET_LC_STATE with NEWLCSTATE LC_STATE_DISABLED")
-        cmd("CFS_RADIO TO_PAUSE_OUTPUT")
+        cmd("CFS_RADIO_1 TO_PAUSE_OUTPUT")
     end
 end
