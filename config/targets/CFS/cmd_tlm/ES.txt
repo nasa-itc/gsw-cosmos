@@ -15,10 +15,10 @@ COMMAND CFE CFE_ES_CLEAR_SYSLOG <%= CosmosCfsConfig::PROCESSOR_ENDIAN %> "This c
 COMMAND CFE CFE_ES_DELETE_CDS <%= CosmosCfsConfig::PROCESSOR_ENDIAN %> "This command allows the user to delete a Critical Data Store that was created by an Application that is now no longer executing."
   APPEND_ID_PARAMETER CCSDS_STREAMID 16 UINT MIN_UINT16 MAX_UINT16 0x1806 "CCSDS Packet Identification" BIG_ENDIAN
   APPEND_PARAMETER CCSDS_SEQUENCE 16 UINT MIN_UINT16 MAX_UINT16 0xC000 "CCSDS Packet Sequence Control" BIG_ENDIAN
-  APPEND_PARAMETER CCSDS_LENGTH 16 UINT MIN_UINT16 MAX_UINT16 39 "CCSDS Packet Data Length" BIG_ENDIAN
+  APPEND_PARAMETER CCSDS_LENGTH 16 UINT MIN_UINT16 MAX_UINT16 41 "CCSDS Packet Data Length" BIG_ENDIAN
   APPEND_PARAMETER CCSDS_FC 8 UINT MIN_UINT8 MAX_UINT8 21 "CCSDS Command Function Code"
   APPEND_PARAMETER CCSDS_CHECKSUM 8 UINT MIN_UINT8 MAX_UINT8 0 "CCSDS Command Checksum"
-  APPEND_PARAMETER CDSNAME 304 STRING "default" "ASCII text string containing name of CDS to delete."
+  APPEND_PARAMETER CDSNAME 320 STRING "default" "ASCII text string containing name of CDS to delete."
 
 COMMAND CFE CFE_ES_DUMP_CDS_REG <%= CosmosCfsConfig::PROCESSOR_ENDIAN %> "This command allows the user to dump the Critical Data Store Registry to an onboard file."
   APPEND_ID_PARAMETER CCSDS_STREAMID 16 UINT MIN_UINT16 MAX_UINT16 0x1806 "CCSDS Packet Identification" BIG_ENDIAN
@@ -169,15 +169,17 @@ COMMAND CFE CFE_ES_SHELL_CMD <%= CosmosCfsConfig::PROCESSOR_ENDIAN %> "This comm
 COMMAND CFE CFE_ES_START_APP <%= CosmosCfsConfig::PROCESSOR_ENDIAN %> "This command starts the specified application with the specified start address, stack size, etc options."
   APPEND_ID_PARAMETER CCSDS_STREAMID 16 UINT MIN_UINT16 MAX_UINT16 0x1806 "CCSDS Packet Identification" BIG_ENDIAN
   APPEND_PARAMETER CCSDS_SEQUENCE 16 UINT MIN_UINT16 MAX_UINT16 0xC000 "CCSDS Packet Sequence Control" BIG_ENDIAN
-  APPEND_PARAMETER CCSDS_LENGTH 16 UINT MIN_UINT16 MAX_UINT16 113 "CCSDS Packet Data Length" BIG_ENDIAN
+  APPEND_PARAMETER CCSDS_LENGTH 16 UINT MIN_UINT16 MAX_UINT16 121 "CCSDS Packet Data Length" BIG_ENDIAN
   APPEND_PARAMETER CCSDS_FC 8 UINT MIN_UINT8 MAX_UINT8 4 "CCSDS Command Function Code"
   APPEND_PARAMETER CCSDS_CHECKSUM 8 UINT MIN_UINT8 MAX_UINT8 0 "CCSDS Command Checksum"
   APPEND_PARAMETER APPLICATION 160 STRING "default" "Name of Application to be started."
   APPEND_PARAMETER APPENTRYPOINT 160 STRING "default" "Symbolic name of Application's entry point."
   APPEND_PARAMETER APPFILENAME 512 STRING "default" "Full path and filename of Application's executable image."
-  APPEND_PARAMETER STACKSIZE 32 UINT MIN_UINT32 MAX_UINT32 0 "Desired stack size for the new application."
-  APPEND_PARAMETER EXCEPTIONACTION 16 UINT MIN_UINT16 MAX_UINT16 0 "CFE_ES_APP_EXCEPTION_RESTART_APP=On exception, restart Application, CFE_ES_APP_EXCEPTION_PROC_RESTART=On exception, perform a Processor Reset"
+  APPEND_PARAMETER STACKSIZE 64 UINT MIN_UINT64 MAX_UINT64 0 "Desired stack size for the new application."
+  APPEND_PARAMETER EXCEPTIONACTION 8 UINT MIN_UINT8 MAX_UINT8 0 "CFE_ES_APP_EXCEPTION_RESTART_APP=On exception, restart Application, CFE_ES_APP_EXCEPTION_PROC_RESTART=On exception, perform a Processor Reset"
+  APPEND_PARAMETER PADDING1 8 UINT MIN_UINT8 MAX_UINT8 0 "Structure padding"
   APPEND_PARAMETER PRIORITY 16 UINT MIN_UINT16 MAX_UINT16 0 "The new Applications runtime priority."
+  APPEND_PARAMETER PADDING2 32 UINT MIN_UINT32 MAX_UINT32 0 "Structure padding"
 
 COMMAND CFE CFE_ES_STOP_APP <%= CosmosCfsConfig::PROCESSOR_ENDIAN %> "This command halts and removes the specified Application from the system. NOTE: This command should never be used on the Command Ingest application. This would prevent further commands from entering the system. If Command Ingest needs to be stopped and restarted, use CFE_ES_RESTART_APP_CC or CFE_ES_RELOAD_APP_CC."
   APPEND_ID_PARAMETER CCSDS_STREAMID 16 UINT MIN_UINT16 MAX_UINT16 0x1806 "CCSDS Packet Identification" BIG_ENDIAN
