@@ -102,4 +102,4 @@ TELEMETRY SC SC_HKTLM <%= CosmosCfsConfig::PROCESSOR_ENDIAN %> "Housekeeping Pac
     STATE DISABLED 1
   <% end %>
   #APPEND_ARRAY_ITEM RTSDISABLEDSTATUS 16 UINT 64 "RTS disabled status bit map where each uint16 represents 16 RTS numbers. Note: array index numbers and bit numbers use base zero indexing, but RTS numbers use base one indexing. Thus, the LSB (bit zero) of uint16 array index zero represents RTS number 1, and bit one of uint16 array index zero represents RTS number 2, etc. If an RTS is ENABLED, then the corresponding bit is zero. If an RTS is DISABLED, then the corresponding bit is one."
-  APPEND_ITEM PADDING2 16 UINT "Structure padding"
+  APPEND_ITEM PADDING2 32 UINT "Structure padding: Padding2[2] + 2 bytes compiler tail padding (payload is 4-byte aligned)"
