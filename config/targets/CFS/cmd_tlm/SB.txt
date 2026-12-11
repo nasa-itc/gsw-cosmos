@@ -1,12 +1,13 @@
 COMMAND CFE CFE_SB_DISABLE_ROUTE <%= CosmosCfsConfig::PROCESSOR_ENDIAN %> "This command will disable a particular destination. The destination is specified in terms of MsgID and PipeID. The MsgId and PipeID are parmaters in the command. All destinations are enabled by default."
   APPEND_ID_PARAMETER CCSDS_STREAMID 16 UINT MIN_UINT16 MAX_UINT16 0x1803 "CCSDS Packet Identification" BIG_ENDIAN
   APPEND_PARAMETER CCSDS_SEQUENCE 16 UINT MIN_UINT16 MAX_UINT16 0xC000 "CCSDS Packet Sequence Control" BIG_ENDIAN
-  APPEND_PARAMETER CCSDS_LENGTH 16 UINT MIN_UINT16 MAX_UINT16 5 "CCSDS Packet Data Length" BIG_ENDIAN
+  APPEND_PARAMETER CCSDS_LENGTH 16 UINT MIN_UINT16 MAX_UINT16 13 "CCSDS Packet Data Length" BIG_ENDIAN
   APPEND_PARAMETER CCSDS_FC 8 UINT MIN_UINT8 MAX_UINT8 5 "CCSDS Command Function Code"
   APPEND_PARAMETER CCSDS_CHECKSUM 8 UINT MIN_UINT8 MAX_UINT8 0 "CCSDS Command Checksum"
-  APPEND_PARAMETER MSGID 16 UINT MIN_UINT16 MAX_UINT16 0 "Message ID of route to be enabled or disabled CFE_SB_MsgId_t."
-  APPEND_PARAMETER PIPE 8 UINT MIN_UINT8 MAX_UINT8 0 "Pipe ID of route to be enabled or disabled CFE_SB_PipeId_t."
+  APPEND_PARAMETER MSGID 32 UINT MIN_UINT32 MAX_UINT32 0 "Message ID of route to be enabled or disabled CFE_SB_MsgId_t."
+  APPEND_PARAMETER PIPE 32 UINT MIN_UINT32 MAX_UINT32 0 "Pipe ID of route to be enabled or disabled CFE_SB_PipeId_t."
   APPEND_PARAMETER SPARE 8 UINT MIN_UINT8 MAX_UINT8 0 "Spare byte to make command even number of bytes."
+  APPEND_ARRAY_PARAMETER PADDING 8 UINT 24 "Structure padding"
 
 COMMAND CFE CFE_SB_DISABLE_SUB_REPORTING <%= CosmosCfsConfig::PROCESSOR_ENDIAN %> "be used only by the CFS SBN (Software Bus Networking) Application. It is not intended to be sent from the ground or used by operations. When subscription reporting is enabled, SB will generate and send a software bus packet for each subscription received. The software bus packet that is sent contains the information received in the subscription API. This subscription report is neeeded by SBN if offboard routing is required."
   APPEND_ID_PARAMETER CCSDS_STREAMID 16 UINT MIN_UINT16 MAX_UINT16 0x1803 "CCSDS Packet Identification" BIG_ENDIAN
@@ -18,12 +19,13 @@ COMMAND CFE CFE_SB_DISABLE_SUB_REPORTING <%= CosmosCfsConfig::PROCESSOR_ENDIAN %
 COMMAND CFE CFE_SB_ENABLE_ROUTE <%= CosmosCfsConfig::PROCESSOR_ENDIAN %> "This command will enable a particular destination. The destination is specified in terms of MsgID and PipeID. The MsgId and PipeID are parmaters in the command. All destinations are enabled by default. This command is needed only after a CFE_SB_DISABLE_ROUTE_CC command is used."
   APPEND_ID_PARAMETER CCSDS_STREAMID 16 UINT MIN_UINT16 MAX_UINT16 0x1803 "CCSDS Packet Identification" BIG_ENDIAN
   APPEND_PARAMETER CCSDS_SEQUENCE 16 UINT MIN_UINT16 MAX_UINT16 0xC000 "CCSDS Packet Sequence Control" BIG_ENDIAN
-  APPEND_PARAMETER CCSDS_LENGTH 16 UINT MIN_UINT16 MAX_UINT16 5 "CCSDS Packet Data Length" BIG_ENDIAN
+  APPEND_PARAMETER CCSDS_LENGTH 16 UINT MIN_UINT16 MAX_UINT16 13 "CCSDS Packet Data Length" BIG_ENDIAN
   APPEND_PARAMETER CCSDS_FC 8 UINT MIN_UINT8 MAX_UINT8 4 "CCSDS Command Function Code"
   APPEND_PARAMETER CCSDS_CHECKSUM 8 UINT MIN_UINT8 MAX_UINT8 0 "CCSDS Command Checksum"
-  APPEND_PARAMETER MSGID 16 UINT MIN_UINT16 MAX_UINT16 0 "Message ID of route to be enabled or disabled CFE_SB_MsgId_t."
-  APPEND_PARAMETER PIPE 8 UINT MIN_UINT8 MAX_UINT8 0 "Pipe ID of route to be enabled or disabled CFE_SB_PipeId_t."
+  APPEND_PARAMETER MSGID 32 UINT MIN_UINT32 MAX_UINT32 0 "Message ID of route to be enabled or disabled CFE_SB_MsgId_t."
+  APPEND_PARAMETER PIPE 32 UINT MIN_UINT32 MAX_UINT32 0 "Pipe ID of route to be enabled or disabled CFE_SB_PipeId_t."
   APPEND_PARAMETER SPARE 8 UINT MIN_UINT8 MAX_UINT8 0 "Spare byte to make command even number of bytes."
+  APPEND_ARRAY_PARAMETER PADDING 8 UINT 24 "Structure padding"
 
 COMMAND CFE CFE_SB_ENABLE_SUB_REPORTING <%= CosmosCfsConfig::PROCESSOR_ENDIAN %> "be used only by the CFS SBN (Software Bus Networking) Application. It is not intended to be sent from the ground or used by operations. When subscription reporting is enabled, SB will generate and send a software bus packet for each subscription received. The software bus packet that is sent contains the information received in the subscription API. This subscription report is neeeded by SBN if offboard routing is required."
   APPEND_ID_PARAMETER CCSDS_STREAMID 16 UINT MIN_UINT16 MAX_UINT16 0x1803 "CCSDS Packet Identification" BIG_ENDIAN

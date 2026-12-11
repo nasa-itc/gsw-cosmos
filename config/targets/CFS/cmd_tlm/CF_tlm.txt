@@ -30,14 +30,14 @@ TELEMETRY CF CF_HKPACKET <%= CosmosCfsConfig::PROCESSOR_ENDIAN %>  "CF Applicati
     APPEND_ITEM CH<%= x %>_FAULT_ACK_LIMIT 16 UINT "ACK limit exceeded fault counter"
     APPEND_ITEM CH<%= x %>_FAULT_INACTIVITY_TIMER 16 UINT "Inactivity timer exceeded counter"
     APPEND_ITEM CH<%= x %>_FAULT_SPARE 16 UINT "Alignment spare to avoid implicit padding"
-    <% (1..7).each do |y| %>
-      APPEND_ITEM CH<%= x %>_Q_SIZE_<%= y %> 16 UINT "Queue size"
+    <% (1..6).each do |y| %>
+      APPEND_ITEM CH<%= x %>_Q_SIZE_<%= y %> 16 UINT "Queue size (1=PEND, 2=TX, 3=RX, 4=HIST, 5=HIST_FREE, 6=FREE)"
     <% end %>
     APPEND_ITEM CH<%= x %>_POLL_COUNTER 8 UINT "Number of active polling directories"
     APPEND_ITEM CH<%= x %>_PLAYBACK_COUNTER 8 UINT "Number of active playback directories"
     APPEND_ITEM CH<%= x %>_FROZEN 8 UINT "Frozen state: 0 == not frozen, else frozen"
-    <% (1..7).each do |z| %>
-      APPEND_ITEM SPARE_<%= z %> 8 UINT ""
+    <% (1..1).each do |z| %>
+      APPEND_ITEM CH<%= x %>_SPARE 8 UINT "Alignment spare"
     <% end %>
   <% end %>
 

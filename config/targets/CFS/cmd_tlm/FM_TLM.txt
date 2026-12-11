@@ -107,37 +107,24 @@ TELEMETRY FM FM_FILEINFOPKT <%= CosmosCfsConfig::PROCESSOR_ENDIAN %> "Get File I
   APPEND_ITEM MODE 32 UINT "Mode of the file (Permissions)."
   APPEND_ITEM FILENAME 512 STRING "Name of File." BIG_ENDIAN
 
-TELEMETRY FM FM_FREESPACEPKT <%= CosmosCfsConfig::PROCESSOR_ENDIAN %> "Get Free Space telemetry packet"
+TELEMETRY FM FM_FREESPACEPKT <%= CosmosCfsConfig::PROCESSOR_ENDIAN %> "File system / directory monitor report packet (FM_MonitorReportPkt_t)"
   APPEND_ID_ITEM CCSDS_STREAMID 16 UINT 0x088E "CCSDS Packet Identification" BIG_ENDIAN
   APPEND_ITEM CCSDS_SEQUENCE 16 UINT "CCSDS Packet Sequence Control" BIG_ENDIAN
   APPEND_ITEM CCSDS_LENGTH 16 UINT "CCSDS Packet Data Length" BIG_ENDIAN
   APPEND_ITEM CCSDS_SECONDS 32 UINT "CCSDS Telemetry Secondary Header (seconds)" BIG_ENDIAN
   APPEND_ITEM CCSDS_SUBSECS 16 UINT "CCSDS Telemetry Secondary Header (subseconds)" BIG_ENDIAN
   APPEND_ITEM CCSDS_SPARE 32 UINT ""
-  APPEND_ITEM FREESPACE1A 32 UINT "First 32 bit portion of a 64 bit value."
-  APPEND_ITEM FREESPACE1B 32 UINT "Second 32 bit portion of a 64 bit value."
-  APPEND_ITEM NAME1 512 STRING "File system name."
-  APPEND_ITEM FREESPACE2A 32 UINT "First 32 bit portion of a 64 bit value."
-  APPEND_ITEM FREESPACE2B 32 UINT "Second 32 bit portion of a 64 bit value."
-  APPEND_ITEM NAME2 512 STRING "File system name."
-  APPEND_ITEM FREESPACE3A 32 UINT "First 32 bit portion of a 64 bit value."
-  APPEND_ITEM FREESPACE3B 32 UINT "Second 32 bit portion of a 64 bit value."
-  APPEND_ITEM NAME3 512 STRING "File system name."
-  APPEND_ITEM FREESPACE4A 32 UINT "First 32 bit portion of a 64 bit value."
-  APPEND_ITEM FREESPACE4B 32 UINT "Second 32 bit portion of a 64 bit value."
-  APPEND_ITEM NAME4 512 STRING "File system name."
-  APPEND_ITEM FREESPACE5A 32 UINT "First 32 bit portion of a 64 bit value."
-  APPEND_ITEM FREESPACE5B 32 UINT "Second 32 bit portion of a 64 bit value."
-  APPEND_ITEM NAME5 512 STRING "File system name."
-  APPEND_ITEM FREESPACE6A 32 UINT "First 32 bit portion of a 64 bit value."
-  APPEND_ITEM FREESPACE6B 32 UINT "Second 32 bit portion of a 64 bit value."
-  APPEND_ITEM NAME6 512 STRING "File system name."
-  APPEND_ITEM FREESPACE7A 32 UINT "First 32 bit portion of a 64 bit value."
-  APPEND_ITEM FREESPACE7B 32 UINT "Second 32 bit portion of a 64 bit value."
-  APPEND_ITEM NAME7 512 STRING "File system name."
-  APPEND_ITEM FREESPACE8A 32 UINT "First 32 bit portion of a 64 bit value."
-  APPEND_ITEM FREESPACE8B 32 UINT "Second 32 bit portion of a 64 bit value."
-  APPEND_ITEM NAME8 512 STRING "File system name."
+  <% (1..8).each do |x| %>
+  APPEND_ITEM REPORTTYPE<%= x %> 8 UINT "Monitor entry <%= x %> type"
+    STATE UNUSED 0
+    STATE VOLUME_FREE_SPACE 1
+    STATE DIRECTORY_ESTIMATE 2
+  APPEND_ITEM PADDING1_<%= x %> 56 BLOCK "Structure padding"
+  APPEND_ITEM NAME<%= x %> 512 STRING "Monitored file system or directory path."
+  APPEND_ITEM PADDING2_<%= x %> 64 BLOCK "Structure padding"
+  APPEND_ITEM BLOCKS<%= x %> 64 UINT "Free blocks (volume) or file count (directory)."
+  APPEND_ITEM BYTES<%= x %> 64 UINT "Free bytes (volume) or total size in bytes (directory)."
+  <% end %>
 
 TELEMETRY FM FM_HOUSEKEEPINGPKT <%= CosmosCfsConfig::PROCESSOR_ENDIAN %> "Housekeeping telemetry packet"
   APPEND_ID_ITEM CCSDS_STREAMID 16 UINT 0x088A "CCSDS Packet Identification" BIG_ENDIAN
@@ -148,7 +135,6 @@ TELEMETRY FM FM_HOUSEKEEPINGPKT <%= CosmosCfsConfig::PROCESSOR_ENDIAN %> "Housek
   APPEND_ITEM CCSDS_SPARE 32 UINT ""
   APPEND_ITEM COMMANDCOUNTER 8 UINT "Application command counter."
   APPEND_ITEM COMMANDERRCOUNTER 8 UINT "Application command error counter."
-  APPEND_ITEM SPARE 8 UINT "Placeholder for unused command warning counter."
   APPEND_ITEM NUMOPENFILES 8 UINT "Number of open files in the system."
   APPEND_ITEM CHILDCMDCOUNTER 8 UINT "Child task command counter."
   APPEND_ITEM CHILDCMDERRCOUNTER 8 UINT "Child task command error counter."
@@ -156,6 +142,7 @@ TELEMETRY FM FM_HOUSEKEEPINGPKT <%= CosmosCfsConfig::PROCESSOR_ENDIAN %> "Housek
   APPEND_ITEM CHILDQUEUECOUNT 8 UINT "Number of pending commands in queue."
   APPEND_ITEM CHILDCURRENTCC 8 UINT "Command code currently executing."
   APPEND_ITEM CHILDPREVIOUSCC 8 UINT "Command code previously executed."
+  APPEND_ITEM PADDING 24 BLOCK "Structure padding"
 
 TELEMETRY FM FM_OPENFILESPKT <%= CosmosCfsConfig::PROCESSOR_ENDIAN %> "Get Open Files telemetry packet"
   APPEND_ID_ITEM CCSDS_STREAMID 16 UINT 0x088D "CCSDS Packet Identification" BIG_ENDIAN
